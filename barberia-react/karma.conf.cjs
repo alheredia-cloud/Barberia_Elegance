@@ -7,9 +7,14 @@ module.exports = function (config) {
   config.set({
     frameworks: ['jasmine'],
     files: ['karma-dist/specs.js'],
-    plugins: ['karma-jasmine', 'karma-jasmine-html-reporter', 'karma-chrome-launcher'],
+    plugins: ['karma-jasmine', 'karma-jasmine-html-reporter', 'karma-chrome-launcher', 'karma-coverage'],
     // progress: resumen en la terminal; kjhtml: reporte visual en el navegador (modo watch)
-    reporters: ['progress', 'kjhtml'],
+    // coverage: informe de cobertura en coverage-karma/ (HTML) y resumen en la terminal
+    reporters: ['progress', 'kjhtml', 'coverage'],
+    coverageReporter: {
+      dir: 'coverage-karma',
+      reporters: [{ type: 'html', subdir: 'html' }, { type: 'text-summary' }, { type: 'text', file: 'resumen.txt' }, { type: 'json', subdir: '.', file: 'coverage-final.json' }],
+    },
     client: {
       jasmine: { random: false },
       clearContext: false,

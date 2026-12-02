@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-const CartContext = createContext(null);
+export const CartContext = createContext(null);
 const CART_KEY = 'cart';
 
 /** El carrito es estado del cliente: se guarda en localStorage hasta confirmar la compra en el backend. */

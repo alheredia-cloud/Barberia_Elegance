@@ -3,7 +3,7 @@ import tokenStore from '../services/tokenStore';
 import { refreshTokens, SESSION_EXPIRED_EVENT } from '../services/api';
 import { authApi } from '../services/barberia.api';
 
-const AuthContext = createContext(null);
+export const AuthContext = createContext(null);
 
 /**
  * Gestión de sesión en el frontend.
